@@ -8,7 +8,7 @@ screen_width, screen_height = 600, 700
 movement_speed = 5
 Font = 67
 
-background_picture = pygame.transform.scale(pygame.image.load('download.png')
+background_picture = pygame.transform.scale(pygame.image.load('download.png'),
                                             (screen_width, screen_height))
 font = pygame.font.SysFont('Times New Roman', Font)
 
@@ -25,7 +25,7 @@ class Sprite(pygame.sprite.Sprite):
         self.rect.x = max(min(self.rect.x + x_change, screen_width - self.rect.width), 0)
         self.rect.y = max(min(self.rect.y + y_change, screen_height - self.rect.height), 0)
 
-screen = pygame.display.set_mode(screen_width, screen_height)
+screen = pygame.display.set_mode((screen_width, screen_height))
 pygame.display.set_caption("Collision movement")
 
 all_sprites = pygame.sprite.Group()
@@ -43,6 +43,7 @@ sprite2.rect.x, sprite2.rect.y = random.randint(
 all_sprites.add(sprite2)
 
 running, won = True, False
+clock = pygame.time.Clock()
 
 while running:
     for event in  pygame.event.get():
@@ -65,5 +66,12 @@ while running:
 
     if won:
         win_text = font.render("You won!", True, pygame.Color('yellow'))
+        screen.blit(win_text, ((screen_width - win_text.get_width())//1,
+        screen_height - win_text.get_height()//1))
+    
+    pygame.display.flip()
+    clock.tick(90)
+
+pygame.quit()
 
 
